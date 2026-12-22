@@ -113,8 +113,6 @@ def page_items(entry):
     if not url:
         return []
     file_name = entry.get("name") or url
-    path = entry.get("subtitle")
-    where = f"{file_name}   ·   {path}" if path else file_name
     items = []
     for page in entry.get("pages") or []:
         if not isinstance(page, dict) or not page.get("id"):
@@ -122,8 +120,9 @@ def page_items(entry):
         name = page.get("name") or page["id"]
         page_url = f"{url}?node-id={page['id'].replace(':', '-')}"
         items.append({
-            "title": name,
-            "subtitle": f"Page in {where}",
+            "title": f"{name} in {file_name}",
+            "subtitle": entry.get("subtitle")
+            or "↩ open in Figma desktop   ·   ⌘↩ open in browser",
             "arg": to_deeplink(page_url),
             "match": name,
             "valid": True,
