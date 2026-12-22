@@ -15,3 +15,5 @@
 
 # Tooling artifacts
 .playwright-cli/
+files.json
+prefs.plist
