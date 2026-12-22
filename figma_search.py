@@ -90,15 +90,18 @@ def start_background_sync():
         return False
 
 
+def with_folder(title, entry):
+    folder = entry.get("subtitle")
+    return f"{title} 📁 {folder}" if folder else title
+
+
 def file_item(entry):
     url = entry.get("url", "")
     if not url:
         return None
     name = entry.get("name") or url
     return {
-        "title": name,
-        "subtitle": entry.get("subtitle")
-        or "↩ open in Figma desktop   ·   ⌘↩ open in browser",
+        "title": with_folder(name, entry),
         "arg": to_deeplink(url),
         "match": name,
         "valid": True,
@@ -120,9 +123,7 @@ def page_items(entry):
         name = page.get("name") or page["id"]
         page_url = f"{url}?node-id={page['id'].replace(':', '-')}"
         items.append({
-            "title": f"{name} in {file_name}",
-            "subtitle": entry.get("subtitle")
-            or "↩ open in Figma desktop   ·   ⌘↩ open in browser",
+            "title": with_folder(f"{name} in {file_name}", entry),
             "arg": to_deeplink(page_url),
             "match": name,
             "valid": True,
@@ -171,7 +172,6 @@ def main():
 
     items.append({
         "title": "Resync files from Figma",
-        "subtitle": "↩ refresh the file list from your team",
         "arg": "resync",
         "match": "resync refresh reload sync update",
         "valid": True,
