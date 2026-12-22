@@ -26,6 +26,8 @@ Search your figma files from Alfred and then open in the desktop app or browser.
 - The first time you run the command, it will sync all of your files.
 - From the result list, hitting Return opens the selected file (or page) in the desktop app and cmd+Return opens it in the browser.
 - The fig command also returns a "Resync files from Figma" action that refreshes all of your files (the list is cached in Alfred's workflow cache directory).
+- A resync runs in the background, so you can keep searching and opening files. A notification tells you when it is done.
+- Archived files are hidden: any file in a folder named "Archived" (at any level), and any file with the word "archive" or "archived" in its name. Upper or lower case does not matter. To change this, edit `is_archived` in `figma_search.py`.
 - Change your token and team id with “Configure Workflow and Variables”.
 
 ## Files

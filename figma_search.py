@@ -12,6 +12,7 @@ unchanged and always available.
 """
 import json
 import os
+import re
 import subprocess
 import time
 
@@ -50,6 +51,14 @@ def load_files():
     except (OSError, ValueError):
         return []
     return data if isinstance(data, list) else []
+
+
+def is_archived(entry):
+    """True for files in an "Archived" folder (any level) or named "archive(d)"."""
+    folders = (entry.get("subtitle") or "").lower().split(" / ")
+    if "archived" in (f.strip() for f in folders):
+        return True
+    return bool(re.search(r"\barchived?\b", entry.get("name") or "", re.I))
 
 
 def creds_present():
@@ -151,13 +160,14 @@ def empty_state_item():
 
 
 def main():
-    entries = [e for e in load_files() if isinstance(e, dict)]
+    files = [e for e in load_files() if isinstance(e, dict)]
+    entries = [e for e in files if not is_archived(e)]
     items = [it for it in (file_item(e) for e in entries) if it]
     # Pages after files, so a file name match stays on top.
     if items:
         items += [it for e in entries for it in page_items(e)]
 
-    if not items:
+    if not files:
         items.append(empty_state_item())
 
     items.append({
